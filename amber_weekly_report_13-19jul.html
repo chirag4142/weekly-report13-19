@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amber Global Aspirants — Weekly Community Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#070c18;
+    --navy-900:#0b1224;
+    --navy-800:#101a33;
+    --navy-700:#172449;
+    --navy-600:#1f2f5c;
+    --amber:#ffb347;
+    --amber-2:#ffd27a;
+    --amber-dim:rgba(255,179,71,0.14);
+    --text-hi:#f4f6fb;
+    --text-mid:#aab3cc;
+    --text-dim:#6c7593;
+    --green:#5fd6a0;
+    --red:#ff7a7a;
+    --line:rgba(255,255,255,0.08);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:radial-gradient(1200px 800px at 15% -10%, #1a2650 0%, transparent 55%),
+               radial-gradient(1000px 700px at 110% 10%, #241a3a 0%, transparent 50%),
+               var(--navy-950);
+    color:var(--text-hi);
+    font-family:'Inter', sans-serif;
+    overflow:hidden;
+    height:100vh;
+  }
+  .deck{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px clamp(20px,5vw,64px) 0;
+    flex-shrink:0;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    letter-spacing:0.3px;
+    font-size:15px;
+    color:var(--text-hi);
+  }
+  .brand .dot{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 12px var(--amber);
+  }
+  .brand small{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    color:var(--text-dim);
+    font-size:11px;
+    letter-spacing:0.5px;
+  }
+  .period-badge{
+    font-size:11.5px;
+    color:var(--amber-2);
+    background:var(--amber-dim);
+    border:1px solid rgba(255,179,71,0.35);
+    padding:6px 14px;
+    border-radius:100px;
+    letter-spacing:0.5px;
+    font-weight:600;
+  }
+  .stage{
+    flex:1;
+    position:relative;
+    overflow:hidden;
+  }
+  .slide{
+    position:absolute;
+    inset:0;
+    padding:28px clamp(20px,5vw,64px) 90px;
+    display:flex;
+    flex-direction:column;
+    opacity:0;
+    transform:translateX(40px);
+    pointer-events:none;
+    transition:opacity .5s ease, transform .5s ease;
+    overflow-y:auto;
+  }
+  .slide.active{
+    opacity:1;
+    transform:translateX(0);
+    pointer-events:auto;
+  }
+  .slide::-webkit-scrollbar{width:0;height:0;}
+
+  .eyebrow{
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:2.5px;
+    color:var(--amber);
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  h1.title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:clamp(26px,3.6vw,44px);
+    line-height:1.08;
+    max-width:900px;
+    margin-bottom:10px;
+  }
+  h1.title .hl{color:var(--amber);}
+  .sub{
+    color:var(--text-mid);
+    font-size:clamp(13px,1.3vw,16px);
+    max-width:700px;
+    margin-bottom:26px;
+    line-height:1.55;
+  }
+
+  /* ===== SLIDE 1 : COVER ===== */
+  .cover-wrap{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:34px;
+  }
+  .cover-stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    max-width:1000px;
+  }
+  .stat-card{
+    background:linear-gradient(160deg,var(--navy-800),var(--navy-900));
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:20px 18px;
+    position:relative;
+    overflow:hidden;
+  }
+  .stat-card::after{
+    content:"";
+    position:absolute; top:-40%; right:-40%;
+    width:120px;height:120px;
+    background:var(--amber);
+    opacity:.06;
+    border-radius:50%;
+    filter:blur(10px);
+  }
+  .stat-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:clamp(26px,2.6vw,38px);
+    font-weight:700;
+    color:var(--amber-2);
+    line-height:1;
+  }
+  .stat-label{
+    margin-top:8px;
+    font-size:12.5px;
+    color:var(--text-mid);
+    letter-spacing:.2px;
+  }
+  .stat-trend{
+    margin-top:10px;
+    font-size:11.5px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:3px 8px;
+    border-radius:100px;
+  }
+  .trend-down{color:var(--red); background:rgba(255,122,122,0.12);}
+  .trend-up{color:var(--green); background:rgba(95,214,160,0.12);}
+  .trend-flat{color:var(--text-mid); background:rgba(255,255,255,0.06);}
+
+  .countries-strip{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .country-chip{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    padding:9px 16px;
+    border-radius:100px;
+    font-size:13px;
+    font-weight:500;
+  }
+  .country-chip .flag{font-size:16px;}
+  .country-chip b{color:var(--amber-2); font-weight:700;}
+
+  /* ===== SLIDE 2 : CAPACITY STORY ===== */
+  .story-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:28px;
+    flex:1;
+    min-height:0;
+  }
+  .chart-card{
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px 24px;
+    display:flex;
+    flex-direction:column;
+  }
+  .chart-card h3{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:15px;
+    margin-bottom:4px;
+  }
+  .chart-card .chart-note{color:var(--text-dim); font-size:11.5px; margin-bottom:16px;}
+  .bars{
+    flex:1;
+    display:flex;
+    align-items:flex-end;
+    gap:22px;
+    padding:0 10px 26px;
+    position:relative;
+  }
+  .bar-group{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:8px;
+    height:100%;
+    justify-content:flex-end;
+  }
+  .bar-pair{
+    display:flex;
+    align-items:flex-end;
+    gap:6px;
+    height:100%;
+  }
+  .bar{
+    width:22px;
+    border-radius:6px 6px 3px 3px;
+    position:relative;
+  }
+  .bar.joined{background:linear-gradient(180deg,var(--amber-2),var(--amber));}
+  .bar.req{background:rgba(255,255,255,0.14);}
+  .bar-val{
+    position:absolute;
+    top:-20px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:10.5px;
+    font-weight:700;
+    color:var(--text-mid);
+    white-space:nowrap;
+  }
+  .bar.joined .bar-val{color:var(--amber-2);}
+  .bar-week-label{font-size:11px; color:var(--text-dim); text-align:center;}
+  .legend{display:flex; gap:18px; font-size:11.5px; color:var(--text-mid); margin-top:4px;}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .legend i{width:10px;height:10px;border-radius:3px;display:inline-block;}
+
+  .story-side{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .callout{
+    background:linear-gradient(160deg, rgba(255,179,71,0.12), rgba(255,179,71,0.02));
+    border:1px solid rgba(255,179,71,0.3);
+    border-radius:16px;
+    padding:20px 22px;
+  }
+  .callout h4{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--amber-2);
+    font-size:14px;
+    margin-bottom:6px;
+  }
+  .callout p{font-size:13px; color:var(--text-mid); line-height:1.6;}
+  .mini-list{
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px 20px;
+    flex:1;
+  }
+  .mini-list h4{font-family:'Space Grotesk',sans-serif; font-size:13.5px; margin-bottom:12px; color:var(--text-hi);}
+  .mini-list ul{list-style:none;}
+  .mini-list li{
+    display:flex;
+    justify-content:space-between;
+    padding:9px 0;
+    border-bottom:1px dashed var(--line);
+    font-size:13px;
+  }
+  .mini-list li:last-child{border-bottom:none;}
+  .mini-list li b{color:var(--amber-2); font-weight:700;}
+
+  /* ===== SLIDE 3 : COUNTRY TABLE ===== */
+  .table-wrap{
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  table{width:100%; border-collapse:collapse; font-size:13px;}
+  thead th{
+    text-align:left;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.6px;
+    color:var(--text-dim);
+    padding:16px 18px;
+    border-bottom:1px solid var(--line);
+    background:var(--navy-900);
+  }
+  tbody td{
+    padding:15px 18px;
+    border-bottom:1px solid var(--line);
+    color:var(--text-mid);
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:rgba(255,255,255,0.02);}
+  .country-cell{display:flex; align-items:center; gap:10px; font-weight:600; color:var(--text-hi);}
+  .country-cell .flag{font-size:19px;}
+  td.num{color:var(--text-hi); font-weight:700; font-family:'Space Grotesk',sans-serif;}
+  td.amber-num{color:var(--amber-2); font-weight:700; font-family:'Space Grotesk',sans-serif;}
+  .pill{
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:100px;
+    font-size:11px;
+    font-weight:700;
+  }
+  .pill.capped{background:rgba(255,122,122,0.14); color:var(--red);}
+  .pill.open{background:rgba(95,214,160,0.14); color:var(--green);}
+  .table-foot{
+    padding:14px 18px;
+    font-size:11.5px;
+    color:var(--text-dim);
+    border-top:1px solid var(--line);
+    background:var(--navy-900);
+  }
+
+  /* ===== SLIDE 4 : TOPICS + ACTIONS ===== */
+  .s4-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    flex:1;
+    min-height:0;
+  }
+  .panel{
+    background:var(--navy-800);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:22px 24px;
+    display:flex;
+    flex-direction:column;
+  }
+  .panel h3{font-family:'Space Grotesk',sans-serif; font-size:15px; margin-bottom:14px;}
+  .topic-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .topic-label{width:110px; font-size:12.5px; color:var(--text-mid); flex-shrink:0;}
+  .topic-track{
+    flex:1;
+    height:9px;
+    background:rgba(255,255,255,0.06);
+    border-radius:100px;
+    overflow:hidden;
+  }
+  .topic-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--amber),var(--amber-2));
+    border-radius:100px;
+  }
+  .topic-val{width:24px; text-align:right; font-size:12px; color:var(--text-dim); font-weight:700;}
+
+  .action-item{
+    display:flex;
+    gap:14px;
+    padding:13px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .action-item:last-child{border-bottom:none;}
+  .action-num{
+    width:26px; height:26px;
+    border-radius:8px;
+    background:var(--amber-dim);
+    color:var(--amber-2);
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .action-txt b{display:block; font-size:13.5px; color:var(--text-hi); margin-bottom:2px;}
+  .action-txt span{font-size:12.5px; color:var(--text-mid); line-height:1.5;}
+
+  /* nav */
+  .navbar{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:28px;
+    background:linear-gradient(0deg, var(--navy-950) 40%, transparent);
+  }
+  .nav-btn{
+    width:42px; height:42px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--navy-800);
+    color:var(--text-hi);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    font-size:16px;
+    transition:.2s;
+  }
+  .nav-btn:hover{background:var(--amber); color:var(--navy-950); border-color:var(--amber);}
+  .dots{display:flex; gap:9px;}
+  .dot-btn{
+    width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,0.18);
+    cursor:pointer;
+    transition:.25s;
+    border:none;
+  }
+  .dot-btn.active{width:24px; border-radius:100px; background:var(--amber);}
+  .slide-count{
+    position:absolute;
+    bottom:30px; right:clamp(20px,5vw,64px);
+    font-size:11.5px;
+    color:var(--text-dim);
+    font-family:'Space Grotesk',sans-serif;
+  }
+
+  @media (max-width:860px){
+    .cover-stats{grid-template-columns:repeat(2,1fr);}
+    .story-grid{grid-template-columns:1fr;}
+    .s4-grid{grid-template-columns:1fr;}
+    table{font-size:11.5px;}
+    thead th, tbody td{padding:10px 8px;}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <div>
+        amber — Global Aspirants Community
+        <small>Weekly Community Report</small>
+      </div>
+    </div>
+    <div class="period-badge">13 – 19 JULY 2026</div>
+  </div>
+
+  <div class="stage">
+
+    <!-- SLIDE 1: COVER -->
+    <section class="slide active" id="slide-1">
+      <div class="cover-wrap">
+        <div>
+          <div class="eyebrow">Weekly Pulse · 5 Country Groups</div>
+          <h1 class="title">The community hit its <span class="hl">member cap</span> — so we spun up a new one, and it's already at <span class="hl">250 members.</span></h1>
+          <p class="sub">Across Australia, Canada, Germany, UK and USA, join requests stayed strong but actual admits collapsed almost everywhere — a sign the groups are bumping against WhatsApp's member limit. A brand-new community was created to absorb the overflow and has already onboarded 250 members.</p>
+        </div>
+
+        <div class="cover-stats">
+          <div class="stat-card">
+            <div class="stat-num">64</div>
+            <div class="stat-label">New members admitted</div>
+            <span class="stat-trend trend-down">↓ 88% vs last week</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">145</div>
+            <div class="stat-label">Join requests received</div>
+            <span class="stat-trend trend-flat">Backlog waiting on approval</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">308</div>
+            <div class="stat-label">Real conversation messages</div>
+            <span class="stat-trend trend-up">245 unique members active</span>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">163</div>
+            <div class="stat-label">New member introductions</div>
+            <span class="stat-trend trend-up">Name · City · Destination · Course</span>
+          </div>
+        </div>
+
+        <div class="callout" style="max-width:1000px;">
+          <h4>🚀 New community launched — 250 members already in</h4>
+          <p>With the original groups running into WhatsApp's member limit, a new community was stood up this week to keep welcoming new aspirants. It has already crossed <b style="color:var(--amber-2)">250 members</b> — effectively a second front-door alongside the 5 existing country groups, and the main place new overflow joins should be routed to next.</p>
+        </div>
+
+        <div class="countries-strip">
+          <div class="country-chip"><span class="flag">🇦🇺</span> Australia <b>13 joined</b></div>
+          <div class="country-chip"><span class="flag">🇨🇦</span> Canada <b>7 joined</b></div>
+          <div class="country-chip"><span class="flag">🇩🇪</span> Germany <b>0 joined</b></div>
+          <div class="country-chip"><span class="flag">🇬🇧</span> UK <b>5 joined</b></div>
+          <div class="country-chip"><span class="flag">🇺🇸</span> USA <b>39 joined</b></div>
+          <div class="country-chip" style="border-color:rgba(255,179,71,0.4); background:var(--amber-dim);"><span class="flag">🆕</span> New Community <b>250 members</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: CAPACITY STORY -->
+    <section class="slide" id="slide-2">
+      <div class="eyebrow">The Big Story</div>
+      <h1 class="title" style="font-size:clamp(22px,2.6vw,32px)">Requests held steady. <span class="hl">Admits fell off a cliff.</span></h1>
+      <p class="sub">Three-week view, summed across all five groups — this is the clearest evidence the community reached capacity mid-week.</p>
+
+      <div class="story-grid">
+        <div class="chart-card">
+          <h3>Joined vs. Requested — last 3 weeks (all groups combined)</h3>
+          <div class="chart-note">Amber bar = actually admitted · Grey bar = requested to join</div>
+          <div class="bars">
+            <div class="bar-group">
+              <div class="bar-pair">
+                <div class="bar joined" style="height:46%"><span class="bar-val">427</span></div>
+                <div class="bar req" style="height:100%"><span class="bar-val">975</span></div>
+              </div>
+              <div class="bar-week-label">Jun 29 – Jul 5</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar-pair">
+                <div class="bar joined" style="height:56%"><span class="bar-val">549</span></div>
+                <div class="bar req" style="height:72%"><span class="bar-val">700</span></div>
+              </div>
+              <div class="bar-week-label">Jul 6 – Jul 12</div>
+            </div>
+            <div class="bar-group">
+              <div class="bar-pair">
+                <div class="bar joined" style="height:7%"><span class="bar-val">64</span></div>
+                <div class="bar req" style="height:15%"><span class="bar-val">145</span></div>
+              </div>
+              <div class="bar-week-label">Jul 13 – Jul 19</div>
+            </div>
+          </div>
+          <div class="legend">
+            <span><i style="background:var(--amber-2)"></i>Admitted</span>
+            <span><i style="background:rgba(255,255,255,0.14)"></i>Requested</span>
+          </div>
+        </div>
+
+        <div class="story-side">
+          <div class="callout">
+            <h4>⚠️ What's likely happening</h4>
+            <p>Admits dropped ~88% week-on-week while requests stayed in the hundreds — the classic signature of a WhatsApp group sitting at its member ceiling. Germany let in <b>zero</b> new members despite 29 requests; UK admitted only 5 against 44 requests.</p>
+          </div>
+          <div class="callout" style="border-color:rgba(95,214,160,0.35); background:linear-gradient(160deg, rgba(95,214,160,0.12), rgba(95,214,160,0.02));">
+            <h4 style="color:var(--green);">✅ The fix already in motion</h4>
+            <p>A new community has been created to take the overflow — it's already at <b style="color:var(--green)">250 members</b>. Once the backlog in the 5 country groups is cleared, this new community becomes the default front door for new joins.</p>
+          </div>
+          <div class="mini-list">
+            <h4>Pending backlog by group</h4>
+            <ul>
+              <li>🇦🇺 Australia <b>+11 pending</b> (24 req, 13 in)</li>
+              <li>🇨🇦 Canada <b>+17 pending</b> (24 req, 7 in)</li>
+              <li>🇩🇪 Germany <b>+29 pending</b> (29 req, 0 in)</li>
+              <li>🇬🇧 UK <b>+39 pending</b> (44 req, 5 in)</li>
+              <li>🇺🇸 USA <b>on track</b> (24 req, 39 in — cleared old backlog too)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: COUNTRY TABLE -->
+    <section class="slide" id="slide-3">
+      <div class="eyebrow">Country-by-Country</div>
+      <h1 class="title" style="font-size:clamp(22px,2.6vw,32px)">Where each group stands, <span class="hl">7 to 19 July</span></h1>
+      <p class="sub">Active members = people who actually sent a message (not just joined) this week.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Group</th>
+              <th>Joined</th>
+              <th>Requested</th>
+              <th>Left</th>
+              <th>Messages</th>
+              <th>Active members</th>
+              <th>New intros</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><div class="country-cell"><span class="flag">🇦🇺</span>Australia</div></td>
+              <td class="amber-num">13</td>
+              <td class="num">24</td>
+              <td class="num">10</td>
+              <td class="num">50</td>
+              <td class="num">36</td>
+              <td class="num">19</td>
+              <td><span class="pill capped">Near cap</span></td>
+            </tr>
+            <tr>
+              <td><div class="country-cell"><span class="flag">🇨🇦</span>Canada</div></td>
+              <td class="amber-num">7</td>
+              <td class="num">24</td>
+              <td class="num">11</td>
+              <td class="num">49</td>
+              <td class="num">35</td>
+              <td class="num">30</td>
+              <td><span class="pill capped">Near cap</span></td>
+            </tr>
+            <tr>
+              <td><div class="country-cell"><span class="flag">🇩🇪</span>Germany</div></td>
+              <td class="amber-num">0</td>
+              <td class="num">29</td>
+              <td class="num">6</td>
+              <td class="num">33</td>
+              <td class="num">31</td>
+              <td class="num">20</td>
+              <td><span class="pill capped">Full — 0 admits</span></td>
+            </tr>
+            <tr>
+              <td><div class="country-cell"><span class="flag">🇬🇧</span>UK</div></td>
+              <td class="amber-num">5</td>
+              <td class="num">44</td>
+              <td class="num">14</td>
+              <td class="num">95</td>
+              <td class="num">86</td>
+              <td class="num">48</td>
+              <td><span class="pill capped">Biggest backlog</span></td>
+            </tr>
+            <tr>
+              <td><div class="country-cell"><span class="flag">🇺🇸</span>USA</div></td>
+              <td class="amber-num">39</td>
+              <td class="num">24</td>
+              <td class="num">14</td>
+              <td class="num">81</td>
+              <td class="num">57</td>
+              <td class="num">46</td>
+              <td><span class="pill open">Open & growing</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="table-foot">UK remains the largest and most active group overall — 5,230 lifetime messages and 366 members who've ever posted since the community launched in April.</div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: TOPICS + ACTIONS -->
+    <section class="slide" id="slide-4">
+      <div class="eyebrow">What People Talked About</div>
+      <h1 class="title" style="font-size:clamp(22px,2.6vw,32px)">Same questions everywhere: <span class="hl">scholarships, visas, agents.</span></h1>
+      <p class="sub">Keyword mentions across all five groups this week, plus the standout moments.</p>
+
+      <div class="s4-grid">
+        <div class="panel">
+          <h3>Top conversation topics</h3>
+          <div class="topic-row"><div class="topic-label">Scholarships</div><div class="topic-track"><div class="topic-fill" style="width:100%"></div></div><div class="topic-val">19</div></div>
+          <div class="topic-row"><div class="topic-label">Masters</div><div class="topic-track"><div class="topic-fill" style="width:89%"></div></div><div class="topic-val">17</div></div>
+          <div class="topic-row"><div class="topic-label">Bachelor's</div><div class="topic-track"><div class="topic-fill" style="width:79%"></div></div><div class="topic-val">15</div></div>
+          <div class="topic-row"><div class="topic-label">Universities</div><div class="topic-track"><div class="topic-fill" style="width:37%"></div></div><div class="topic-val">7</div></div>
+          <div class="topic-row"><div class="topic-label">GRE / Funding</div><div class="topic-track"><div class="topic-fill" style="width:32%"></div></div><div class="topic-val">6</div></div>
+          <div class="topic-row"><div class="topic-label">Visa / IELTS / PTE</div><div class="topic-track"><div class="topic-fill" style="width:26%"></div></div><div class="topic-val">5</div></div>
+          <div class="topic-row"><div class="topic-label">Agents (MARA/IDP)</div><div class="topic-track"><div class="topic-fill" style="width:11%"></div></div><div class="topic-val">2</div></div>
+          <p style="margin-top:10px; font-size:12px; color:var(--text-dim); line-height:1.6;">Admins also reissued the "verify before you trust any link" warning after a scam laptop-scheme link was removed in Australia, and reminded members not to send voice notes so conversations stay inclusive.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Notable moments this week</h3>
+          <div class="action-item">
+            <div class="action-num">🎉</div>
+            <div class="action-txt"><b>New community crossed 250 members</b><span>Launched to absorb overflow once the 5 country groups hit their WhatsApp member cap.</span></div>
+          </div>
+          <div class="action-item">
+            <div class="action-num">✍️</div>
+            <div class="action-txt"><b>163 new members introduced themselves</b><span>Name, city, dream destination and course — strongest intro week yet, led by UK (48) and USA (46).</span></div>
+          </div>
+          <div class="action-item">
+            <div class="action-num">🛡️</div>
+            <div class="action-txt"><b>Scam listing caught and removed</b><span>A fake "free laptop scheme" link was flagged and removed in the Australia group.</span></div>
+          </div>
+          <div class="action-item">
+            <div class="action-num">💬</div>
+            <div class="action-txt"><b>UK stayed the most active group</b><span>95 real conversation messages and 86 active members this week — the largest and liveliest of the five.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="navbar">
+    <button class="nav-btn" id="prevBtn">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn" id="nextBtn">›</button>
+  </div>
+  <div class="slide-count" id="slideCount">01 / 04</div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsWrap = document.getElementById('dots');
+  const total = slides.length;
+  let current = 0;
+
+  for(let i=0;i<total;i++){
+    const d = document.createElement('button');
+    d.className = 'dot-btn' + (i===0 ? ' active':'');
+    d.addEventListener('click', ()=>goTo(i));
+    dotsWrap.appendChild(d);
+  }
+  const dots = document.querySelectorAll('.dot-btn');
+
+  function goTo(i){
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = (i+total)%total;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    document.getElementById('slideCount').textContent =
+      String(current+1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', ()=>goTo(current-1));
+  document.getElementById('nextBtn').addEventListener('click', ()=>goTo(current+1));
+
+  document.addEventListener('keydown', (e)=>{
+    if(e.key==='ArrowRight') goTo(current+1);
+    if(e.key==='ArrowLeft') goTo(current-1);
+  });
+
+  // touch swipe
+  let touchX = null;
+  document.addEventListener('touchstart', e => touchX = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    if(touchX===null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if(dx > 50) goTo(current-1);
+    if(dx < -50) goTo(current+1);
+    touchX = null;
+  });
+</script>
+</body>
+</html>
